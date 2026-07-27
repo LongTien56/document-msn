@@ -1,0 +1,27 @@
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Office / editor temp & lock files
+~$*
+*.tmp
+*.bak
+*.swp
+.~lock.*#
+
+# Editors
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*
+secrets*
