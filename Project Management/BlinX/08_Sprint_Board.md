@@ -5,7 +5,7 @@
 | Document ID | BLX-SPB-001 |
 | Current sprint | **Sprint 10** (25/01 – 05/02/2027) |
 | Sprint Goal | Complete the Communications Hub, close all Critical/High defects for R1, and move Release R1 to a go-live-ready state |
-| Tool | Jira Cloud — Board `BLX Scrum Board` |
+| Tool | Jira Cloud — Board `PACO Scrum Board` — `https://blinxsolutions.atlassian.net` — Project keys: **`PACO`** (operational) / **`PAC2`** (active dev — One PACO) |
 | Scrum Master | Scrum Master / Project Manager, Project BLX |
 | Report cut-off date | 05/02/2027 |
 
@@ -27,7 +27,7 @@
 | **Done** | `Done` | — | All acceptance criteria pass, meets Definition of Done |
 | **Blocked** | `Blocked` (dedicated swimlane) | — | Impediment present, with a linked blocker ticket |
 
-> Board type: **Scrum**, 2-week sprints. Jira project key **BLX**.
+> Board type: **Scrum**, 2-week sprints. Jira project keys **`PACO`** (operational) and **`PAC2`** (active dev — One PACO; GitHub branches `PAC2-XXXX`) at `blinxsolutions.atlassian.net`.
 > The `Clinical Safety Check` column is skipped automatically for stories with `Clinical Impact = None`. It is deliberately given a low WIP limit — the CSO is a 0.4 FTE role and a queue there is an early warning that the sprint has front-loaded too much clinical work.
 
 ### 1.2. Swimlanes

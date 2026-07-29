@@ -18,6 +18,8 @@
 
 ---
 
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); CI/CD **AWS CodeBuild** (`buildspec.yml`) + Elastic Beanstalk; databases **RDS MySQL + PostgreSQL + Amazon Redshift**; branch model `development` → `pre-prod` → `uat` → `master`; infrastructure **AWS** (not Azure). Update all Azure / .NET references to AWS equivalents when using this document operationally.
+
 ## 1. Executive Summary
 
 Blinx Solutions Ltd (trading as **Blinx Healthcare**) operates **PACO — Patient And Care Optimiser**, a cloud SaaS platform for NHS primary care in England, launched in October 2022. PACO does not replace the clinical system of record; it *wraps around* **EMIS Web** and **TPP SystmOne** through **NHS Digital IM1** integration, reading from and writing to the clinical record, interrogating and booking appointment books, posting consultation notes and filing **SNOMED CT**-coded data. It brings Analytics, Digital Communications, Health Forms, Digital Front Door, Patient Self-Booking and virtual/mobile consultation together behind a single staff toolbar, **RocketBar**.

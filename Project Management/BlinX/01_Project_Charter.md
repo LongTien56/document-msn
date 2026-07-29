@@ -49,7 +49,9 @@ PACO is now deployed at scale — including an **NHS Primary Care Pilot led by N
 | BG-08 | Retain the practice estate | Annual tenant renewal rate | ≥ 92% |
 
 ### 2.2. Technical Objectives
-- Build a multi-tenant microservices platform on **Azure Kubernetes Service (AKS)**, achieving an SLA of **99.9%** uptime during core NHS hours (08:00–18:30 Mon–Fri) and 99.5% out of hours.
+> **Infrastructure note**: The simulation below references Azure. The real PACO platform runs on **AWS** (S3, Elastic Beanstalk, RDS MySQL, CloudWatch, AWS Glue). Update infrastructure specifics to AWS equivalents when using this document operationally.
+
+- Build a multi-tenant microservices platform achieving an SLA of **99.9%** uptime during core NHS hours (08:00–18:30 Mon–Fri) and 99.5% out of hours.
 - Achieve and maintain **NHS DTAC** conformance, **DSP Toolkit "Standards Met"**, **DCB0129** clinical risk management with a named Clinical Safety Officer, and **Cyber Essentials Plus**.
 - Certify the ISMS to **ISO/IEC 27001:2022** and the QMS to **ISO 9001:2015**.
 - Deliver bi-directional **IM1** integration to EMIS Web and TPP SystmOne with **≥ 99.5% successful writes** to the clinical record, plus **GP Connect**, **NHS Login**, **PDS**, and **NHS App** integration.
@@ -78,7 +80,7 @@ PACO is now deployed at scale — including an **NHS Primary Care Pilot led by N
 - M12 — National Integration Services (NHS App integration, NHS Login, PDS, e-RS self-referral, MESH, National Data Opt-Out enforcement)
 
 **Platform & DevOps**
-- Azure infrastructure (Terraform IaC), CI/CD on GitHub Actions, project management on Jira.
+- AWS infrastructure (Elastic Beanstalk, S3, RDS, Glue, Redshift, CloudWatch), CI/CD on AWS CodeBuild (`buildspec.yml`), project management on Jira.
 - Tenant and data migration from PACO v2 (practices, forms, templates, campaigns, audit history).
 - NHS assurance evidence pack (DTAC, DSPT, DCB0129 Clinical Safety Case Report & Hazard Log, IG, penetration test).
 - User training and a 60-day hypercare period.
@@ -159,9 +161,9 @@ Total project budget: **GBP 1,850,000**.
 | Project Manager | 1 | PM, Project BLX |
 | Business Analyst | 2 | 1 Clinical / Primary Care, 1 Platform / Commercial |
 | Solution Architect / Tech Lead | 1 | |
-| Backend Developer (.NET 8 / C#) | 3 | |
+| Backend Developer (Node.js / AdonisJS) | 3 | *Simulation listed .NET 8 / C#; real repo `NHS-COMMS-HUB-BE` uses Node.js + AdonisJS* |
 | Frontend Developer (React + TypeScript) | 3 | |
-| DevOps / Cloud Engineer (Azure) | 1 | |
+| DevOps / Cloud Engineer (AWS) | 1 | *Simulation listed Azure; real stack is AWS* |
 | QA Engineer | 2 | 1 Automation, 1 Manual |
 | UI/UX Designer (NHS Design System) | 1 | |
 | **Total** | **14** | |
@@ -212,7 +214,7 @@ Total project budget: **GBP 1,850,000**.
 - C-02: Full go-live before 31 May 2027 to align with the NHS financial year and the ICB commissioning cycle.
 - C-03: No interruption to patient-facing access (Digital Front Door) exceeding 2 hours during core NHS hours for any cutover; cutovers are scheduled at weekends.
 - C-04: No release may be deployed to production without written clinical safety sign-off from the CSO.
-- C-05: All source code must reside in the Blinx GitHub Enterprise Cloud organisation (`blinx-solutions`); no personal repositories.
+- C-05: All source code must reside in the Blinx GitHub organisation (`blinxsolutions` — no hyphen); no personal repositories.
 - C-06: Patient data must never be copied into DEV/TEST/UAT environments; all non-production data is synthetic or irreversibly pseudonymised.
 - C-07: Patient-facing journeys must pass a WCAG 2.2 AA accessibility audit before go-live.
 
@@ -235,16 +237,16 @@ Total project budget: **GBP 1,850,000**.
 
 | Purpose | Tool | Note |
 |---|---|---|
-| Work, sprint & backlog management | **Jira Software Cloud** — Project key `BLX` | Scrum board, 2-week sprints |
-| Source code management | **GitHub Enterprise Cloud** — Organisation `blinx-solutions` | Trunk-based / lightweight Git Flow |
-| CI/CD | **GitHub Actions** → Azure Container Registry → Argo CD | GitOps |
-| Documentation & Wiki | **Confluence** — Space `BLX` | |
-| Defect management | **Jira** — Issue type `Bug` | Integrated with Xray |
+| Work, sprint & backlog management | **Jira Software Cloud** — Project keys **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) — `https://blinxsolutions.atlassian.net` | Scrum board, 2-week sprints |
+| Source code management | **GitHub** — Organisation `blinxsolutions` (no hyphen); key repos: `NHS-COMMS-HUB-BE`, `nhs-comms-hub-fe`, `nhs-comms-hub-lambda`, `nhs-CommsHubV2Analytics`, `nhs-create-list-lambda` | Branch model: `development` → `pre-prod` → `uat` → `master`; PR branches named `PAC2-XXXX` |
+| CI/CD | **AWS CodeBuild** — `buildspec.yml` (dev), `buildspec_uat.yml` (UAT); Elastic Beanstalk for deployment | |
+| Documentation & Wiki | **Confluence** — Space `PACO` — `https://blinxsolutions.atlassian.net/wiki/spaces/PACO` | |
+| Defect management | **Jira** — Issue type `Bug`; priority scheme: P1/P2 (High)/P3 (Medium) | |
 | Test-case management | **Xray for Jira** | |
 | Clinical safety | **Hazard Log** (Confluence register, versioned per release) | Owned by the CSO under DCB0129 |
 | UI/UX design | **Figma** — NHS Design System component library | |
 | Communication | **Microsoft Teams** (`Project BLX`, `#blx-alerts`) | |
-| Operations monitoring | **Azure Monitor + Application Insights + Prometheus + Grafana + PagerDuty** | |
+| Operations monitoring | **AWS CloudWatch + APM + PagerDuty** *(simulation referenced Azure Monitor + Application Insights; real stack confirmed as CloudWatch/APM)* | |
 
 ## 12. Approval
 

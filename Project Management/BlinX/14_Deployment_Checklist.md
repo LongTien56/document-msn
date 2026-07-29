@@ -5,7 +5,7 @@
 | Document ID | BLX-DC-001 |
 | Deployment version | R1.0.0 (commit `f8a3c91`) |
 | Deployment window | 19/02/2027 20:00 → 20/02/2027 07:00 (GMT) |
-| Target environment | PRODUCTION — Azure **UK South**; DR **UK West** |
+| Target environment | PRODUCTION — **AWS** UK region (Elastic Beanstalk); *(simulation referenced Azure UK South / UK West)* |
 | Release Manager | DevOps/Cloud Engineer (role) |
 | Final approver | Chief Technology Officer, Blinx Solutions Ltd |
 | Clinical safety approver | Clinical Safety Officer (DCB0129) — **mandatory, non-delegable** |
@@ -15,6 +15,8 @@
 > **The one rule that overrides every other item in this document:** if at any point a clinical write cannot be accounted for — queued, acknowledged, or explicitly quarantined — the deployment stops. Not pauses for discussion. Stops.
 
 ---
+
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); CI/CD **AWS CodeBuild** (`buildspec.yml`, `buildspec_uat.yml`) + Elastic Beanstalk; databases **RDS MySQL + PostgreSQL + Amazon Redshift**; branch model `development` → `pre-prod` → `uat` → `master`; infrastructure **AWS** (not Azure — all Azure references in this checklist should be adapted to AWS equivalents before operational use).
 
 ## 1. Deployment team and assignments
 

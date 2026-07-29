@@ -9,15 +9,15 @@ Cloud-native, multi-tenant re-platforming and scale-up of **PACO (Patient And Ca
 
 | Item | Detail |
 |---|---|
-| Project code | **BLX** |
+| Project code | **BLX** *(simulation reference; live Jira project keys: **PACO** and **PAC2** — One PACO)* |
 | Timeline | 01 Sep 2026 – 31 May 2027 (9 months, 18 sprints) |
 | Budget | GBP 1,850,000 |
 | Team size | 14 people (+ a 0.4 FTE Clinical Safety Officer as a governance role) |
 | Delivery model | Hybrid Agile (Scrum + Stage-Gate, with a clinical safety gate at every release) |
-| Infrastructure | **Microsoft Azure** — `UK South` (primary), `UK West` (DR). All data resident in the UK |
-| Project management | **Jira Cloud** — project key `BLX` |
-| Source control | **GitHub Enterprise Cloud** — organisation `blinx-solutions` |
-| Documentation & Wiki | Confluence — spaces `BLX`, `BLX-OPS`, `BLX-CLINICAL`, `BLX-ASSURANCE`, `BLX-SEC` |
+| Infrastructure | **Amazon Web Services (AWS)** — EMIS data in S3 (`emis-imported`), ETL via AWS Glue, frontend on Elastic Beanstalk, observability via CloudWatch / APM, databases on RDS MySQL *(note: Azure architecture in this doc set is a simulation)* |
+| Project management | **Jira Cloud** — project key **`PACO`** — `https://blinxsolutions.atlassian.net` |
+| Source control | **GitHub** — organisation `blinxsolutions` (no hyphen); confirmed repos: `NHS-COMMS-HUB-BE`, `nhs-comms-hub-fe`, `nhs-comms-hub-lambda`, `nhs-CommsHubV2Analytics`, `nhs-create-list-lambda` |
+| Documentation & Wiki | Confluence — `https://blinxsolutions.atlassian.net/wiki` (spaces: PACO) |
 | Owning company | Blinx Solutions Ltd, trading as **Blinx Healthcare** — Warrington, United Kingdom |
 | Product website | https://www.blinxhealthcare.com |
 
@@ -45,24 +45,26 @@ Cloud-native, multi-tenant re-platforming and scale-up of **PACO (Patient And Ca
 
 ## 3. Core Technology
 
-| Layer | Technology |
-|---|---|
-| Backend | .NET 8 (C#), ASP.NET Core, 20 microservices |
-| Frontend | React 18 + TypeScript, NHS Design System (NHS.UK Frontend) |
-| Patient client | Progressive Web App — **no app download, by design** |
-| Container | Azure Kubernetes Service 1.31, Helm, Argo CD (GitOps), Istio add-on |
-| Databases | Azure Database for PostgreSQL Flexible Server 16 (row-level security for tenant isolation), Azure Cache for Redis, Azure AI Search, Azure Data Explorer, Azure Synapse Analytics |
-| Messaging | Azure Event Hubs Premium (Kafka protocol) for domain events; **Azure Service Bus Premium for the clinical write-intent queue** |
-| Storage | Azure Blob Storage (Hot/Cool/Archive; immutable WORM container for audit) |
-| Clinical integration | **NHS Digital IM1** (EMIS Web, TPP SystmOne), GP Connect (HL7 FHIR), SNOMED CT UK Edition |
-| National services | NHS Login, NHS CIS2, PDS, NHS App, e-RS, MESH, National Data Opt-Out |
-| Notifications | GOV.UK Notify, SMS gateway, Azure Communication Services |
-| Real-time consultation | WebRTC + managed SFU media |
-| CI/CD | GitHub Actions → Azure Container Registry → Argo CD |
-| IaC | Terraform |
-| Observability | Azure Monitor, Application Insights, Managed Prometheus, Managed Grafana, OpenTelemetry, PagerDuty |
-| Security | Azure Front Door + WAF, DDoS Network Protection, Key Vault Managed HSM, Defender for Cloud, Microsoft Sentinel |
-| Identity | Microsoft Entra ID (staff), NHS CIS2 (clinicians), NHS Login (patients) |
+| Layer | Technology (Simulated) | Confirmed Real Stack |
+|---|---|---|
+| Backend | .NET 8 (C#), ASP.NET Core, 20 microservices | **Node.js + AdonisJS** (MVC framework) confirmed from `NHS-COMMS-HUB-BE` repo (`ace` CLI file, `server.js`, README: `adonis serve --dev`) |
+| Frontend | React 18 + TypeScript, NHS Design System | React + **PrimeReact** component library confirmed |
+| Patient client | Progressive Web App — **no app download, by design** | Not confirmed |
+| Container | Azure Kubernetes Service 1.31, Helm, Argo CD | **AWS Elastic Beanstalk** confirmed (`.ebextensions/` config in repo); Docker (`Dockerfile`, `compose.yaml`) confirmed |
+| Databases | Azure Database for PostgreSQL Flexible Server 16 | **AWS RDS MySQL** (Comms Hub), **PostgreSQL** (PR #1657 — `pg_stat_activity`), **Amazon Redshift** (PR PAC2-6940 — analytics) — all confirmed |
+| Messaging | Azure Event Hubs Premium / Azure Service Bus | Not confirmed |
+| Storage | Azure Blob Storage | **AWS S3** confirmed (`s3://emis-imported/emis_v12/`, `s3://emis-imported/emis_backup/`) |
+| ETL / Analytics | Azure Data Explorer, Azure Synapse Analytics | **AWS Glue ETL** confirmed; **Amazon Redshift** confirmed for analytics; S3-based EMIS file ingestion confirmed |
+| Clinical integration | **NHS Digital IM1** (EMIS Web, TPP SystmOne), GP Connect (HL7 FHIR), SNOMED CT UK Edition | IM1 (EMIS Web, TPP SystmOne) confirmed from Jira issues |
+| National services | NHS Login, NHS CIS2, PDS, NHS App, e-RS, MESH, National Data Opt-Out | Partially confirmed (NHS Login, PDS, National Data Opt-Out referenced in PACO issues) |
+| Notifications | GOV.UK Notify, SMS gateway | SMS and email via Comms Hub confirmed; **Google Translate API** confirmed (`google-translate-a6911fb5c060.json` in repo root) |
+| CI/CD | GitHub Actions → Azure Container Registry → Argo CD | **AWS CodeBuild** confirmed (`buildspec.yml`, `buildspec_uat.yml` in repo root); GitHub Actions for automated PR promotions between branches |
+| Branch strategy | Not specified in simulation | `development` (default) → `pre-prod` → `uat` → `master`; feature branches named `PAC2-XXXX` or `feat/...` |
+| Testing | Not specified | **Jest** confirmed (`jest.config.js`, `jest.setup.js` in repo) |
+| IaC | Terraform | Not confirmed |
+| Observability | Azure Monitor, Application Insights, Managed Prometheus, Managed Grafana | **AWS CloudWatch + APM** confirmed (PACO-2704); per-repo monitors confirmed |
+| Security | Azure Front Door + WAF, DDoS Protection, Key Vault | Not confirmed — NOTE: `google-translate-a6911fb5c060.json` (Google service account) committed to repo root (security concern) |
+| Identity | Microsoft Entra ID (staff), NHS CIS2, NHS Login | Not confirmed — JWT-based auth confirmed from Jira |
 
 ## 4. Document Catalog
 
@@ -164,7 +166,57 @@ Reading the document set in order takes a while. If you read nothing else, read 
 | **HAZ-004** | A patient with an urgent need meets a closed front door with no alternative | FR-M01-006; alternative routes always offered; urgent-care banner not configurable off |
 | **HAZ-005** | A clinical write is lost silently — the most consequential hazard in the platform | FR-M07-003; durable queue, idempotent replay, dead-lettering, **read-back reconciliation**; ADR-002 |
 
-## 8. Content Notes
+## 8. Real Jira / GitHub Data (Confirmed 2026-07-29)
+
+The following facts have been confirmed directly from `blinxsolutions.atlassian.net` and the `blinxsolutions` GitHub org (no hyphen):
+
+**Jira**
+| Item | Confirmed Value |
+|---|---|
+| Jira instance | `https://blinxsolutions.atlassian.net` |
+| Cloud ID | `d0686fc8-750d-4410-8389-f0971b8d0581` |
+| Live project keys | **`PACO`** (operational/older issues, latest PACO-2767) and **`PAC2`** — One PACO (active development, GitHub branches use `PAC2-6903`, `PAC2-6940`) |
+| Latest PACO issue | PACO-2767 (April 2026) — Central Liverpool PCN sharing agreement |
+| Latest PAC2 issues | PAC2-6903 (merged 2026-07-28), PAC2-6940 (Redshift — open PR) |
+| Priority scheme | P1 (Critical), P2 (High), P3 (Medium) — not Highest/High/Medium/Low |
+| Active Jira labels | `PACOR2`, `PACO_ANALYTICS`, `PracticeOnboarding`, `TechOnboarding` |
+| Confluence wiki | `https://blinxsolutions.atlassian.net/wiki/spaces/PACO` |
+
+**GitHub**
+| Item | Confirmed Value |
+|---|---|
+| GitHub organisation | `blinxsolutions` (no hyphen; `blinx-solutions` returns 404) |
+| Primary repo | `NHS-COMMS-HUB-BE` (uppercase; default branch: `development`) |
+| Other confirmed repos | `nhs-comms-hub-fe`, `nhs-comms-hub-lambda`, `nhs-CommsHubV2Analytics`, `nhs-create-list-lambda` |
+| Backend framework | **Node.js + AdonisJS** — `ace` (AdonisJS CLI), `server.js`, `package.json`; README: `npm i -g @adonisjs/cli && adonis serve --dev` |
+| CI/CD | **AWS CodeBuild** — `buildspec.yml` (development), `buildspec_uat.yml` (UAT); `.ebextensions/` for Elastic Beanstalk config |
+| Containerisation | `Dockerfile` + `compose.yaml` present in repo root |
+| Testing | **Jest** — `jest.config.js`, `jest.setup.js` present |
+| Translation | **Google Translate API** — `google-translate-a6911fb5c060.json` service account in repo root |
+| Branch strategy | `feature/PAC2-XXXX` → `development` → `pre-prod` → `uat` → `master` |
+| PR/branch naming | Jira ticket in branch name (e.g., `PAC2-6903`); PR title contains ticket key |
+| Latest merged PR | #1663 — PAC2-6903, merged 2026-07-28 by TaylaWilson |
+| Notable open PRs | #1657 — "Set PostgreSQL application_name on database connections" (`pg_stat_activity` — confirms PostgreSQL); PAC2-6940 — "Update redshift database to dev on uat" (confirms Amazon Redshift) |
+
+**Confirmed team (from Jira + GitHub)**
+| Handle | Name | Confirmed via |
+|---|---|---|
+| Mike.Wong | Mike Wong | Jira |
+| Hamish.Findlay | Hamish Findlay | Jira |
+| Sam.Flanagan | Sam Flanagan | Jira |
+| Bala.Inakollu | Bala Inakollu | Jira |
+| Emmanuel.Mbole | Emmanuel Mbole | Jira |
+| TaylaWilson | Tayla Wilson | GitHub (latest merge, 2026-07-28) |
+| Tugberk.Ata | Tugberk Ata | Jira |
+| Johnathan.Dyer | Johnathan Dyer | Jira |
+| Priscilla.Hancock | Priscilla Hancock | Jira |
+| darcio-blinx | Darcio Massala (darcio.massala@blinxsolutions.com) | GitHub commits |
+| mustafanawaz01 | Mustafa Nawaz | GitHub PRs |
+| peter-doan-solutions | Peter Doan | GitHub PRs |
+
+---
+
+## 9. Content Notes
 
 The company and product facts in this document set — **Blinx Solutions Ltd / Blinx Healthcare** and the **PACO (Patient And Care Optimiser)** platform — are based on public information about the organisation and its product: its founding in 2014 and pivot to health technology in 2018, the October 2022 launch of PACO, its IM1 integration with EMIS Web and TPP SystmOne, its module set (Analytics, Digital Communications, Health Forms, Digital Front Door, Patient Self-Booking, RocketBar, virtual consultation, Care Navigation & Connect), its deployment under an NHS Cheshire & Merseyside ICB primary care pilot independently evaluated by Health Innovation North West Coast, and its published outcomes (26,000+ minutes of staff time saved since February 2023; 100+ days of administration saved by a single health-form campaign; 1,500+ fewer calls in one month across a PCN; a 15% DNA reduction, up to 80% with full adoption of intelligent reminders; a 5% average increase in appointment utilisation). Named individuals — Gareth Bartlett (Co-Founder & CEO), Jonathan Kirby (Co-Founder & Chair) and Michaela Jones (Healthcare Product Lead) — are drawn from public sources; the specific project roles and decisions attributed to them here are part of the simulation, not reported fact.
 

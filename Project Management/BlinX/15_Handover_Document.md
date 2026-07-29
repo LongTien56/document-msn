@@ -12,6 +12,8 @@
 
 ---
 
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); CI/CD **AWS CodeBuild** (`buildspec.yml`) + Elastic Beanstalk; databases **RDS MySQL + PostgreSQL + Amazon Redshift**; branch model `development` → `pre-prod` → `uat` → `master`; infrastructure **AWS** (not Azure). All runbooks and operational procedures in this document should be adapted from Azure to AWS equivalents before operational use.
+
 ## 1. Handover scope
 
 This document records the transfer of operational responsibility for PACO Platform 3.0 from the Project BLX delivery team to Blinx Platform Operations, covering the systems, accounts, documentation, operational knowledge, NHS assurance obligations, and post-handover support commitments.

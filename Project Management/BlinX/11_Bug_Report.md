@@ -4,12 +4,14 @@
 |---|---|
 | Document ID | BLX-BUG-001 |
 | Reporting period | Release R1 — 25/01 to 05/02/2027 |
-| Tool | Jira Cloud — Project `BLX`, Issue type `Bug` |
+| Tool | Jira Cloud — Projects **`PACO`** (operational) and **`PAC2`** (active dev), Issue type `Bug` — `https://blinxsolutions.atlassian.net` |
 | Prepared by | QA Lead, Project BLX |
 | Clinical review | Clinical Safety Officer (all defects with `Clinical Impact ≥ Medium`) |
 | Date prepared | 05/02/2027 |
 
 ---
+
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); CI/CD **AWS CodeBuild** (`buildspec.yml`) + Elastic Beanstalk; infrastructure **AWS** (not Azure). Priority scheme confirmed: **P1** (Critical), **P2** (High), **P3** (Medium). Update all Azure / .NET references to AWS equivalents when using this document operationally.
 
 ## 1. Defect Classification Conventions
 

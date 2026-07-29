@@ -15,6 +15,8 @@
 
 ---
 
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); CI/CD **AWS CodeBuild** (`buildspec.yml`) + Elastic Beanstalk; databases **RDS MySQL + PostgreSQL + Amazon Redshift**; branch model `development` → `pre-prod` → `uat` → `master`; infrastructure **AWS** (not Azure). Update all Azure / .NET references to AWS equivalents when using this document operationally.
+
 ## 1. Summary
 
 This is the first pilot release of PACO Platform 3.0, the multi-tenant rebuild of the Blinx Healthcare Patient And Care Optimiser. It replaces PACO v2 for 12 pilot practices and delivers the complete patient-access journey (M01–M04, M06, M07): from the practice-branded Digital Front Door, through Health Form capture and total triage, into the RocketBar staff toolbar, patient self-booking against the live appointment book, and the Communications Hub — with every clinically significant action written back to EMIS Web or TPP SystmOne as SNOMED CT-coded data.

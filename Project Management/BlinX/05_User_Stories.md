@@ -5,7 +5,7 @@
 | Document ID | BLX-US-001 |
 | Version | v1.3 |
 | Last updated | 23/10/2026 |
-| Management tool | Jira Cloud — Project `BLX` |
+| Management tool | Jira Cloud — Projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO, GitHub branches `PAC2-XXXX`) — `https://blinxsolutions.atlassian.net` |
 | Acceptance Criteria format | Gherkin (Given / When / Then) |
 
 > **Test data note**: every NHS Number in this document is in the **999 xxx xxxx** range, which NHS England reserves for synthetic test data. Practice names are fictional. No real patient or practice identifiers appear in this document set.
@@ -914,7 +914,7 @@ Scenario 6: Compliance report
 Example: [M07] File coded consultation data to the clinical record via IM1
 ```
 
-**Mandatory labels**
+**Mandatory labels** *(simulation; real Jira uses: `PACOR2`, `PACO_ANALYTICS`, `PracticeOnboarding`, `TechOnboarding`)*
 - Module: `m01` … `m12`
 - Type: `frontend`, `backend`, `integration`, `infra`, `data-migration`, `assurance`
 - Risk: `high-risk` (external integration, or a legal / regulatory constraint)

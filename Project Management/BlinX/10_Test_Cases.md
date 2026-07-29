@@ -14,6 +14,8 @@
 
 ---
 
+> **Real data notice (2026-07-29)**: This is a simulation document. Confirmed facts from real Jira/GitHub: Jira projects **`PACO`** (operational) and **`PAC2`** (active dev — One PACO) at `https://blinxsolutions.atlassian.net`; GitHub org `blinxsolutions` (no hyphen), primary repo `NHS-COMMS-HUB-BE`; backend **Node.js + AdonisJS** (not .NET 8 / C# as simulated); testing with **Jest** (`jest.config.js` confirmed); CI/CD **AWS CodeBuild** + Elastic Beanstalk; infrastructure **AWS** (not Azure). Update all Azure / .NET references to AWS equivalents when using this document operationally.
+
 ## 1. Naming convention and classification
 
 **ID format**: `TC-<Module>-<Sequence>`

@@ -11,6 +11,17 @@
 
 ---
 
+> **Real infrastructure notice (confirmed 2026-07-29)**: This document describes a simulated Azure architecture. The live PACO platform is confirmed as follows — replace all Azure references accordingly:
+> - **Backend**: Node.js + **AdonisJS** (not .NET 8 / C# as simulated); repo `blinxsolutions/NHS-COMMS-HUB-BE`
+> - **Infrastructure**: **AWS** — S3 for EMIS file ingestion (`s3://emis-imported/`), AWS Glue for ETL, Elastic Beanstalk for hosting (`.ebextensions/`), RDS MySQL (Comms Hub), PostgreSQL (`pg_stat_activity` confirmed — PR #1657), Amazon Redshift (analytics — PR PAC2-6940), CloudWatch + APM for observability
+> - **CI/CD**: AWS CodeBuild (`buildspec.yml`, `buildspec_uat.yml`) — not GitHub Actions → Azure Container Registry → Argo CD
+> - **Branch strategy**: `development` (default) → `pre-prod` → `uat` → `master`; PR branches named `PAC2-XXXX`
+> - **Jira**: Active development project key **`PAC2`** (One PACO); operational/older issues in **`PACO`**; both at `https://blinxsolutions.atlassian.net`
+> - **Translation**: Google Translate API (service account `google-translate-a6911fb5c060.json` — security review advised)
+> - All Azure service names (AKS, Event Hubs, Service Bus, Front Door, Key Vault, Azure Monitor, Application Insights) are simulated; replace with AWS equivalents when using this document operationally.
+
+---
+
 ## 1. Architecture Principles
 
 | # | Principle | Explanation |
@@ -21,9 +32,9 @@
 | AP-04 | **Patient data protection is a design input, not a review step** | Every decision is assessed against UK GDPR, DTAC, DSPT and the Caldicott Principles before performance or cost |
 | AP-05 | **Microservices aligned to business domains (bounded context)** | Each service owns its own data and never reads another service's schema |
 | AP-06 | **Event-driven integration between domains** | Asynchronous communication over Event Hubs between access, clinical-integration and analytics domains, reducing tight coupling |
-| AP-07 | **Infrastructure as Code (IaC)** | 100% of Azure resources are provisioned through Terraform; manual changes in PROD are prohibited |
+| AP-07 | **Infrastructure as Code (IaC)** | 100% of cloud resources are provisioned through IaC (Terraform or AWS CDK/CloudFormation); manual changes in PROD are prohibited |
 | AP-08 | **Graceful degradation, never a closed door** | A failure in a supporting service must never prevent a patient from asking for help. Work is queued and replayed |
-| AP-09 | **All data stays in the UK** | No processing, support access, logging or backup outside Azure UK South / UK West |
+| AP-09 | **All data stays in the UK** | No processing, support access, logging or backup outside UK-region AWS infrastructure |
 | AP-10 | **Observability by design** | Every service emits structured logs, metrics and traces from day one. Integration health is a first-class, practice-visible signal |
 | AP-11 | **Open and national standards over proprietary ones** | SNOMED CT, HL7 FHIR (GP Connect), OpenAPI, OpenTelemetry, NHS Design System |
 | AP-12 | **Continuous cost optimisation** | FinOps review every sprint; reserved instances for steady workloads, spot node pools for non-production |
